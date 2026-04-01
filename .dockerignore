@@ -1,0 +1,75 @@
+# Docker 构建排除文件
+
+# Python 缓存
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+.Python
+
+# 虚拟环境
+venv/
+.venv/
+env/
+.env
+
+# 测试覆盖
+.pytest_cache/
+.coverage
+htmlcov/
+*.cover
+
+# 代码检查
+.mypy_cache/
+.ruff_cache/
+.pylintrc
+.ruff.toml
+.mypy.ini
+
+# IDE 配置
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Git
+.git/
+.gitignore
+
+# 文档（按需排除）
+# docs/
+# *.md
+
+# Docker 相关（避免递归）
+Dockerfile
+docker-compose.yml
+.dockerignore
+
+# 日志和临时文件
+logs/
+*.log
+*.tmp
+*.temp
+*.cache
+
+# 数据输出目录
+data/output/
+data/*.csv
+data/*.xlsx
+data/*.json
+
+# 节点模块（前端资源用）
+# node_modules/
+
+# 构建产物
+dist/
+build/
+*.egg-info/
+.eggs/
+
+# 其他
+*.bak
+.DS_Store
+Thumbs.db

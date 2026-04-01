@@ -1,0 +1,261 @@
+# DRG分组辅助核查工具 - 配置文件
+# 本文件为默认配置，实际部署时请根据实际情况修改
+
+version: "1.0"
+description: "DRG分组辅助核查工具默认配置"
+
+# ===== DRG 规则配置 =====
+drg:
+  # DRG 分组规则文件路径
+  rules_file: "data/sample_drg_rules.yaml"
+
+  # DRG 组定义文件路径
+  groups_file: "data/sample_drg_groups.yaml"
+
+  # 是否启用缓存
+  enable_cache: true
+
+  # 缓存过期时间（秒）
+  cache_ttl: 3600
+
+# ===== 数据字段映射配置 =====
+data_field_mapping:
+  # 患者信息字段映射
+  patient:
+    patient_id: ["patient_id", "patientid", "patient_no", "patientno", "病案号"]
+    gender: ["gender", "sex", "患者性别", "性别", "xb"]
+    age: ["age", "患者年龄", "年龄", "nl"]
+    department: ["department", "dept", "科室", "ks", "bz"]
+
+  # 日期字段映射
+  date:
+    admission_date: ["admission_date", "admissiondate", "入院日期", "ryrq", "入院时间"]
+    discharge_date: ["discharge_date", "dischargedate", "出院日期", "cyrq", "出院时间"]
+
+  # 诊断信息字段映射
+  diagnosis:
+    code: ["diagnosis_code", "diagnostic_code", "icd10", "诊断编码", "zdcode", "zdm"]
+    name: ["diagnosis_name", "diagnostic_name", "诊断名称", "zdmc"]
+    type: ["diagnosis_type", "diagnostic_type", "诊断类型", "zdlx"]
+    primary: ["primary_diagnosis", "main_diagnosis", "主诊断", "zzd"]
+    is_primary: ["is_primary", "primary", "主诊", "zz", "is_main"]
+
+  # 手术操作字段映射
+  operation:
+    code: ["operation_code", "surgery_code", "icd9", "手术编码", "ssbm", "ssm"]
+    name: ["operation_name", "surgery_name", "手术名称", "ssmc"]
+    date: ["operation_date", "surgery_date", "手术日期", "ssrq"]
+    type: ["operation_type", "surgery_type", "手术类型", "sslx"]
+    level: ["operation_level", "surgery_level", "手术级别", "ssjb"]
+
+# ===== 数据验证配置 =====
+validation:
+  # 是否严格验证必填字段
+  strict_mode: false
+
+  # 允许的诊断编码前缀
+  allowed_diagnosis_prefixes:
+    - "A"
+    - "B"
+    - "C"
+    - "D"
+    - "E"
+    - "F"
+    - "G"
+    - "H"
+    - "I"
+    - "J"
+    - "K"
+    - "L"
+    - "M"
+    - "N"
+    - "O"
+    - "P"
+    - "Q"
+    - "R"
+    - "S"
+    - "T"
+    - "U"
+    - "V"
+    - "W"
+    - "X"
+    - "Y"
+    - "Z"
+
+  # 允许的手术编码前缀
+  allowed_operation_prefixes:
+    - "00"
+    - "01"
+    - "02"
+    - "03"
+    - "30"
+    - "31"
+    - "32"
+    - "33"
+    - "34"
+    - "35"
+    - "36"
+    - "37"
+    - "38"
+    - "39"
+    - "45"
+    - "47"
+    - "51"
+    - "55"
+    - "59"
+    - "65"
+    - "66"
+    - "67"
+    - "68"
+    - "69"
+    - "72"
+    - "73"
+    - "74"
+    - "79"
+    - "80"
+    - "81"
+
+# ===== 输出格式配置 =====
+output:
+  # 默认输出格式 (csv, json, excel, html)
+  default_format: "json"
+
+  # CSV 输出配置
+  csv:
+    encoding: "utf-8-sig"
+    delimiter: ","
+    include_header: true
+
+  # JSON 输出配置
+  json:
+    encoding: "utf-8"
+    indent: 2
+    ensure_ascii: false
+
+  # Excel 输出配置
+  excel:
+    sheet_name: "DRG分组结果"
+    include_style: true
+
+  # HTML 报告配置
+  html:
+    title: "DRG分组辅助核查报告"
+    include_css: true
+    highlight_diff: true
+    logo_path: "buymeacoffee.png"
+
+# ===== CLI 配置 =====
+cli:
+  # 默认批量处理大小
+  batch_size: 100
+
+  # 是否显示进度条
+  show_progress: true
+
+  # 日志级别 (DEBUG, INFO, WARNING, ERROR)
+  log_level: "INFO"
+
+  # 日志输出格式
+  log_format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+
+  # 日志文件路径（为空则只输出到控制台）
+  log_file: ""
+
+# ===== API 服务配置 =====
+api:
+  # 服务主机
+  host: "0.0.0.0"
+
+  # 服务端口
+  port: 8000
+
+  # 是否启用调试模式
+  debug: false
+
+  # 工作线程数
+  workers: 4
+
+  # 请求超时时间（秒）
+  timeout: 300
+
+  # 是否启用 CORS
+  enable_cors: true
+
+  # 允许的 Origins（逗号分隔）
+  allowed_origins: "*"
+
+  # API Key 认证（为空则不启用）
+  api_key: ""
+
+  # 请求限流（为空则不启用）
+  rate_limit:
+    enabled: false
+    requests_per_minute: 60
+
+# ===== 申诉材料生成配置 =====
+appeal:
+  # 申诉材料模板路径
+  template_dir: "templates"
+
+  # 默认申诉理由模板
+  default_reasons:
+    - "主诊断选择正确，分组依据充分"
+    - "手术操作与诊断相关，符合分组规则"
+    - "病案首页填写规范，编码准确"
+
+  # 是否自动生成申诉材料
+  auto_generate: false
+
+# ===== 脱敏处理配置 =====
+desensitization:
+  # 是否启用脱敏
+  enabled: false
+
+  # 脱敏规则
+  rules:
+    # 姓名脱敏：保留姓氏，其余用 * 替代
+    name: true
+
+    # 身份证号脱敏：保留前三位和后四位
+    id_card: true
+
+    # 手机号脱敏：保留前三位和后四位
+    phone: true
+
+    # 地址脱敏：保留省市区
+    address: true
+
+# ===== 性能优化配置 =====
+performance:
+  # 缓存配置
+  cache:
+    # 是否启用缓存
+    enabled: true
+
+    # 缓存类型 (memory, redis)
+    type: "memory"
+
+    # 缓存大小上限
+    max_size: 1000
+
+  # 并发处理配置
+  concurrency:
+    # 最大工作线程数
+    max_workers: 4
+
+    # 最大并发请求数（API模式）
+    max_concurrent_requests: 100
+
+# ===== 数据源配置 =====
+data_sources:
+  # 默认数据源类型 (csv, excel, json)
+  default_type: "csv"
+
+  # 默认编码
+  default_encoding: "utf-8-sig"
+
+  # 备用编码（当默认编码失败时尝试）
+  fallback_encodings:
+    - "gbk"
+    - "gb2312"
+    - "utf-8"

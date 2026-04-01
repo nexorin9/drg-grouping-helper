@@ -1,0 +1,50 @@
+# DRG 分组辅助核查工具 - Docker Compose 配置
+# 用于本地开发、测试和轻量级部署
+
+services:
+  # DRG 分组辅助核查工具 API 服务
+  drg-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: drg-grouping-helper-api
+    ports:
+      - "8000:8000"
+    environment:
+      # API 服务配置
+      - API_HOST=0.0.0.0
+      - API_PORT=8000
+      # 日志级别
+      - LOG_LEVEL=INFO
+      # 是否需要 API Key 认证（测试环境关闭）
+      - API_AUTH_ENABLED=false
+      # 请求限流（每分钟）
+      - RATE_LIMIT_PER_MINUTE=100
+    volumes:
+      # 挂载数据目录（用于持久化输出文件）
+      - ./data:/app/data
+      # 挂载日志目录
+      - ./logs:/app/logs
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+    networks:
+      - drg-network
+
+  # 可选：API 文档页面（已有内置 /docs，此服务仅作备用展示）
+  # drg-docs:
+  #   image: nginx:alpine
+  #   ports:
+  #     - "8080:80"
+  #   volumes:
+  #     - ./docs:/usr/share/nginx/html:ro
+  #   networks:
+  #     - drg-network
+
+networks:
+  drg-network:
+    driver: bridge

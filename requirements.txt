@@ -1,0 +1,17 @@
+# Web API Framework
+fastapi>=0.100.0
+uvicorn>=0.23.0
+
+# Data Processing
+pandas>=2.0.0
+openpyxl>=3.1.0
+pyyaml>=6.0
+
+# CLI (standard library argparse is used, no external dependency needed)
+
+# Testing
+pytest>=7.4.0
+pytest-asyncio>=0.21.0
+
+# Optional: for Word document export (申诉材料 Word 文档导出)
+python-docx>=1.0.0
